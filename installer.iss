@@ -1,6 +1,7 @@
 [Setup]
 AppId={{7F3B6C1E-52A4-4E0B-9D2A-4C8E1F6A9B31}
 AppName=Fwoomp
+AppVersion=1.0.0
 DefaultDirName={autopf}\Fwoomp
 DefaultGroupName=Fwoomp
 DisableProgramGroupPage=yes
