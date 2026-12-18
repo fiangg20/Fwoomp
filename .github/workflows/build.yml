@@ -1,0 +1,53 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -A x64
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss'
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fwoomp-Setup
+          path: output/Fwoomp-Setup.exe
+          if-no-files-found: error
+
+      - name: Upload portable EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fwoomp
+          path: build/Release/Fwoomp.exe
+          if-no-files-found: error
+
+      - name: Publish to Releases
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest output/Fwoomp-Setup.exe build/Release/Fwoomp.exe --title "Build ${{ github.run_number }}" --notes "Download Fwoomp-Setup.exe to install with a setup wizard. Fwoomp.exe is the portable version that needs no install. If Windows warns about an unrecognized app, click More info, then Run anyway." --target "${{ github.sha }}"
