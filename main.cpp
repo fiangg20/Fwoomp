@@ -418,15 +418,15 @@ void Layout(HWND window) {
     const int rightWidth = std::max(width - rightX - margin, Scale(window, 200));
     const int title = Scale(window, 22);
     const int buttonHeight = Scale(window, 34);
-    const int small = Scale(window, 6);
-    const int overhead = title + small + gap + buttonHeight;
+    const int smallSpacing = Scale(window, 6);
+    const int overhead = title + smallSpacing + gap + buttonHeight;
     const int sectionGap = Scale(window, 16);
     const int listHeight = std::max((height - 2 * margin - 2 * overhead - sectionGap) / 2, Scale(window, 60));
     const int buttonWidth = (rightWidth - gap) / 2;
 
     int top = margin;
     MoveWindow(g_sendTitle, rightX, top, rightWidth, title, TRUE);
-    top += title + small;
+    top += title + smallSpacing;
     MoveWindow(g_sendList, rightX, top, rightWidth, listHeight, TRUE);
     top += listHeight + gap;
     MoveWindow(g_addButton, rightX, top, buttonWidth, buttonHeight, TRUE);
@@ -434,7 +434,7 @@ void Layout(HWND window) {
     top += buttonHeight + sectionGap;
 
     MoveWindow(g_logTitle, rightX, top, rightWidth, title, TRUE);
-    top += title + small;
+    top += title + smallSpacing;
     MoveWindow(g_logList, rightX, top, rightWidth, listHeight, TRUE);
     top += listHeight + gap;
     MoveWindow(g_openButton, rightX, top, buttonWidth, buttonHeight, TRUE);
